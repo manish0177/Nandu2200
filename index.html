@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nandani's Special 🐿️</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        :root { --pink: #ff4d6d; --bg: #fff0f3; }
+        body { margin: 0; background: var(--bg); font-family: 'Poppins', sans-serif; overflow: hidden; display: flex; align-items: center; justify-content: center; height: 100vh; }
+        .card { width: 85%; max-width: 380px; background: white; border-radius: 40px; padding: 25px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.1); border: 5px solid white; position: relative; z-index: 10; min-height: 520px; display: flex; flex-direction: column; justify-content: space-between; }
+        .step { display: none; animation: fadeIn 0.5s ease; }
+        .active { display: block; }
+        .sticker-photo { width: 110px; height: 110px; border-radius: 50%; border: 4px solid var(--pink); object-fit: cover; margin: 0 auto 10px; display: block; animation: float 3s infinite; }
+        .mm-photo { width: 100%; height: 200px; border-radius: 20px; object-fit: contain; margin-bottom: 15px; background: #fffafb; }
+        h2 { color: var(--pink); font-size: 22px; margin: 5px 0; }
+        p { color: #444; font-size: 15px; line-height: 1.5; font-weight: 500; }
+        .btn { background: var(--pink); color: white; border: none; padding: 15px; border-radius: 50px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 10px; font-size: 16px; box-shadow: 0 4px 15px rgba(255, 77, 109, 0.3); transition: 0.3s; }
+        .btn:active { transform: scale(0.95); }
+        #movingSq { position: absolute; font-size: 40px; cursor: pointer; z-index: 100; display: none; }
+        input { width: 90%; padding: 12px; margin-top: 10px; border: 2px solid #eee; border-radius: 12px; text-align: center; font-size: 16px; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="https://raw.githubusercontent.com/MuLx9/SangRahiyo/main/Sang%20Rahiyo.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="movingSq" onclick="caught()">🐿️</div>
+
+    <div class="card">
+        <img id="mainSticker" src="https://i.ibb.co/7tT82GKD/Snapchat-1180445161.jpg" class="sticker-photo">
+
+        <div class="step active" id="s0">
+            <img src="https://i.ibb.co/HTmLhMnB/Fondo-de-Mocha-y-Milk.jpg" class="mm-photo">
+            <h2>Oye Nandani 🐿️</h2>
+            <p>Pehle Tasks pure karo, phir Promises milenge!</p>
+            <button class="btn" onclick="start()">Game Shuru Karein! ➔</button>
+        </div>
+
+        <div class="step" id="s1">
+            <h2>Task 1: Catch Me!</h2>
+            <p>Squirrel ko pakdo! 🐿️</p>
+        </div>
+
+        <div class="step" id="s2">
+            <h2>Task 2: Sachaai</h2>
+            <p>Sabse bada Pagal kaun? 😂</p>
+            <input type="text" id="ans" placeholder="Naam...">
+            <button class="btn" onclick="checkAns()">Bata Diya ➔</button>
+        </div>
+
+        <div class="step" id="s3">
+            <h2>Task 3: Pizza Party?</h2>
+            <p>Bhai ko treat milegi na? 🍕</p>
+            <button class="btn" onclick="go(4)">Haan, Pakka! 🍫</button>
+        </div>
+
+        <div class="step" id="s4">
+            <img src="https://i.ibb.co/sv95fcCd/7b9563ce-5f63-40c0-ba17-903312d237c3.jpg" class="mm-photo">
+            <h2>Promise #1 ❤️</h2>
+            <p>"Main hamesha tera saath dunga, chaahe kuch bhi ho."</p>
+            <button class="btn" onclick="go(5)">Next Waada ➔</button>
+        </div>
+
+        <div class="step" id="s5">
+            <img src="https://i.ibb.co/MkyLQ1rK/Images-By-Jana-On-Cuteeeeee-Cute-Bear-Drawings-Cute-Love-Cartoons-Cute-83.jpg" class="mm-photo">
+            <h2>Promise #2 ✨</h2>
+            <p>"Tujhe irritate aur hasana hamesha chalu rahega!"</p>
+            <button class="btn" onclick="go(6)">Next Waada ➔</button>
+        </div>
+
+        <div class="step" id="s6">
+            <img src="https://i.ibb.co/zHmxxVc9/Milk-Mocha-Sick-Mocha.jpg" class="mm-photo">
+            <h2>Promise #3 🌸</h2>
+            <p>"Jab bhi tu thoda low feel karegi, tera bhai joker ban ke hasayega."</p>
+            <button class="btn" onclick="go(7)">Final Waada ➔</button>
+        </div>
+
+        <div class="step" id="s7">
+            <img src="https://i.ibb.co/chG4Dxps/Screenshot-2025-12-15-13-56-15-217-com-android-chrome-edit.jpg" class="mm-photo">
+            <h2>Mera Haqq ❤️</h2>
+            <p><b>"Shikayat unhi se hoti hai jinpe Haqq hota hai!"</b></p>
+            <button class="btn" onclick="finish()">Accept & Finish 🤝</button>
+        </div>
+
+        <div class="step" id="s8">
+            <img src="https://media.tenor.com/H6I6f_m1v78AAAAAi/milk-and-mocha.gif" class="mm-photo" style="height:150px">
+            <h2>Happy Promise Day!</h2>
+            <p>Tu sabse best sister hai 🐿️🫂.</p>
+        </div>
+    </div>
+
+    <script>
+        const prsnlPhotos = [
+            "https://i.ibb.co/7tT82GKD/Snapchat-1180445161.jpg",
+            "https://i.ibb.co/tp0bYLGP/Snapchat-1681055564.jpg",
+            "https://i.ibb.co/WWgMsFG4/IMG-20230610-124602-347.jpg"
+        ];
+
+        function go(n) {
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            document.getElementById('s' + n).classList.add('active');
+            // Sticker rotation
+            if(n >= 4) {
+                let pIdx = (n-4) % prsnlPhotos.length;
+                document.getElementById('mainSticker').src = prsnlPhotos[pIdx];
+            }
+        }
+
+        function start() {
+            document.getElementById('bgMusic').play();
+            go(1);
+            document.getElementById('movingSq').style.display = 'block';
+            moveSq();
+        }
+
+        function moveSq() {
+            const s = document.getElementById('movingSq');
+            s.style.top = Math.random() * 70 + 'vh';
+            s.style.left = Math.random() * 70 + 'vw';
+        }
+
+        function caught() {
+            document.getElementById('movingSq').style.display = 'none';
+            go(2);
+        }
+
+        function checkAns() { go(3); }
+
+        function finish() {
+            confetti({ particleCount: 200, spread: 90 });
+            go(8);
+        }
+
+        setInterval(() => {
+            if(document.getElementById('s1').classList.contains('active')) moveSq();
+        }, 800);
+    </script>
+</body>
+</html>
